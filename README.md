@@ -261,7 +261,27 @@ public void OnDogTouchedCat(CatAI touchedCat)
 ```
 ---
 
-## 🛠️ Tecnologias
+## Resultados observados
+ 
+O jogo mede automaticamente os **toques por minuto** antes e depois do aprendizado:
+ 
+| Fase | Toques por minuto |
+|---|---|
+| Antes de aprender (aleatório) | 24.2 |
+| Depois de aprender (rede neural) | 19 |
+| Tempo até aprender | 30 segundos |
+ 
+---
+
+## Principais desafios
+ 
+1. **Rotular os dados:** a "resposta certa" só existe no futuro. A solução foi uma **fila com atraso de 0,5 s**.
+2. **Normalização:** sem normalizar entradas e saídas (dividindo pela velocidade máxima e pelo tamanho da arena), a rede não convergia bem.
+3. **Definir "aprendeu" de forma objetiva:** usar a **validação contra um modelo de referência** (o chute burro), e não um número fixo arbitrário.
+4. **Prever bem não basta:** um gato que só foge em linha reta fica **encurralado nos cantos**. Foi preciso penalizar paredes e bordas.
+---
+
+## Tecnologias
 
 - **Unity 6** (2D)
 - **C#**
