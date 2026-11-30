@@ -53,8 +53,8 @@ flowchart LR
 
 | Script | Objeto na cena | Responsabilidade |
 |---|---|---|
-| `NeuralNetwork.cs` | (classe C# pura) | Rede neural MLP: previsão e treinamento |
-| `CatAI.cs` | `Env New/Agent` | Coleta de dados, treino, previsão e decisão de fuga do gato |
+| `RedeNeural.cs` | (classe C# pura) | Rede neural MLP: previsão e treinamento |
+| `CatIa.cs` | `Env New/Agent` | Coleta de dados, treino, previsão e decisão de fuga do gato |
 | `PlayerController.cs` | `Env New/Player` | Movimento do cachorro e detecção do toque no gato |
 | `GameController.cs` | `Game Controller` | Vidas, Game Over, reinício, UI e estatísticas |
 
@@ -62,7 +62,7 @@ flowchart LR
 
 ## Explicação com trechos do código
 
-### 1. A Rede Neural (`NeuralNetwork.cs`)
+### 1. A Rede Neural (`RedeNeural.cs`)
 
 É um **Perceptron Multicamadas (MLP)** com uma camada oculta:
 
@@ -110,7 +110,7 @@ w1[h, i] -= learningRate * gradHidden[h] * input[i];
 
 ---
 
-### 2. O que a rede "enxerga": entradas (`CatAI.cs → BuildFeatures`)
+### 2. O que a rede "enxerga": entradas (`CatIA.cs → BuildFeatures`)
 
 Todas as entradas são **normalizadas** (ficam entre aproximadamente -1 e 1), o que é essencial para a rede aprender bem.
 
@@ -126,7 +126,7 @@ Todas as entradas são **normalizadas** (ficam entre aproximadamente -1 e 1), o 
 
 ---
 
-### 3. Coleta e rotulagem dos dados (`CatAI.cs → CollectSamples`)
+### 3. Coleta e rotulagem dos dados (`CatIA.cs → CollectSamples`)
 
 Em aprendizado supervisionado, cada exemplo precisa de uma **resposta certa**. Aqui ela só existe **no futuro**, então o gato guarda a situação atual numa fila e espera 0,5 s para ver o que o cachorro realmente fez:
 
@@ -154,7 +154,7 @@ Os exemplos ficam num **buffer de até 3000 amostras**. A cada frame, a rede tre
 
 ---
 
-### 4. Como saber se o gato aprendeu (`CatAI.cs → UpdateLearningState`)
+### 4. Como saber se o gato aprendeu (`CatIA.cs → UpdateLearningState`)
 
 Antes de treinar com um exemplo novo, a rede é **testada nele**, um dado que ela nunca viu (**validação**). Esse erro é comparado com o de um "chute burro": supor que o cachorro vai ficar parado.
 
@@ -174,7 +174,7 @@ O gato é considerado **"aprendido"** quando:
 
 ---
 
-### 5. Do aleatório ao inteligente (`CatAI.cs → Decide`)
+### 5. Do aleatório ao inteligente (`CatIA.cs → Decide`)
 
 A transição é **gradual**. A cada decisão, a chance de o gato usar a rede neural é igual ao seu progresso de aprendizado:
 
